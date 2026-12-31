@@ -6,7 +6,7 @@
 
 **Hollow Vault** — мрачный 2D action roguelike в жанре bullet hell с пиксельной графикой, процедурной генерацией подземелий и битвами с богами лавкрафтовского пантеона. Выберите одного из пяти героев, исследуйте неизведанные залы, находите оружие, осваивайте способности и сражайтесь с многофазными боссами.
 
-**PC · Windows x64 · 0.12.25**
+**PC · Windows x64 · Linux x64 · macOS (Intel / Apple Silicon) · 0.12.25**
 
 [Скачать игру (GitHub Releases)](https://github.com/timurgorelkin5/Hollow-Vault/releases/tag/v0.12.25) · [Скриншоты](docs/screenshots/) · [Сборка из исходников](docs/BUILD.md) · [Авторы и лицензии](docs/ASSET-CREDITS.md)
 
@@ -24,11 +24,19 @@
 
 ## Скачать и запустить
 
-Откройте [релиз v0.12.25](https://github.com/timurgorelkin5/Hollow-Vault/releases/tag/v0.12.25), скачайте файл **HollowVault-Setup-0.12.25.exe**, запустите установщик, выберите папку и откройте игру.
+Откройте [релиз v0.12.25](https://github.com/timurgorelkin5/Hollow-Vault/releases/tag/v0.12.25) и выберите сборку для вашей ОС.
 
-В этом репозитории публикуется ПК-версия для Windows x64. Установщик находится в разделе Releases, исходный проект — в Git.
+| Система | Как запустить |
+| --- | --- |
+| Windows x64 | Скачайте `HollowVault-Setup-0.12.25.exe` и запустите установщик. |
+| Linux x64 | Распакуйте `HollowVault-0.12.25-Linux-x64.tar.gz` и запустите `./HollowVault` в папке игры. Требуются glibc 2.35+ и драйверы OpenGL. |
+| macOS Intel / Apple Silicon | Распакуйте `HollowVault-0.12.25-macOS-Universal.zip` и откройте `Hollow Vault.app`. Рекомендуется macOS 13 Ventura или новее. |
 
-Контрольная сумма установщика (SHA-256): `4413BB23AE2545FA2AF1E556CCAFBE66E998CE4074D1430DDB99C07C26C40620`.
+Устанавливать Godot или Rust отдельно не нужно. Игра для macOS имеет локальную ad-hoc подпись, но не нотарифицирована Apple; при блокировке используйте стандартное «Открыть всё равно» в системных настройках конфиденциальности и безопасности, только если доверяете источнику.
+
+Нативные порты используют оригинальную версию 0.12.25: **23 730 из 23 731** записей PCK побайтно совпадают с Windows. Изменён только файл подключения нативного расширения. Графика, музыка, анимации, сцены и игровые механики не заменены. Linux проверен в реальном графическом запуске (меню, лобби, настройки, бой); macOS проверен статически, запуск на физическом Mac пока не проверен. Физические геймпады и аудиовывод на новых платформах ещё не проверены.
+
+Контрольная сумма исходного установщика Windows (SHA-256): `4413BB23AE2545FA2AF1E556CCAFBE66E998CE4074D1430DDB99C07C26C40620`. Хеши портов указаны в описании релиза.
 
 ## Управление по умолчанию
 
@@ -56,6 +64,10 @@
 
 [Все 10 скриншотов игры](docs/screenshots/README.md).
 
+### Linux: реальный запуск 0.12.25
+
+![Игровой процесс оригинального Hollow Vault на Linux](docs/screenshots/linux-gameplay.png)
+
 ## Исходный проект
 
 Hollow Vault создан на Godot с нативным игровым ядром на Rust (GDExtension). Репозиторий содержит игровые сцены, скрипты, ресурсы, исходный код ядра и инструкция по сборке ПК-версии; не содержит готовых исполняемых файлов, закрытых ключей, игровых сохранений и локальных кэшей.
@@ -69,7 +81,9 @@ Hollow Vault создан на Godot с нативным игровым ядро
 
 ## English summary
 
-Hollow Vault is a 2D pixel-art, room-based action roguelike with bullet-hell combat, five playable heroes, randomized dungeon runs, loot, character abilities, multi-phase bosses and a separate Boss Rush mode. This repository contains the Windows PC source project, built with Godot and Rust. Download the Windows x64 installer from [GitHub Releases](https://github.com/timurgorelkin5/Hollow-Vault/releases/tag/v0.12.25).
+Hollow Vault is a 2D pixel-art, room-based action roguelike with bullet-hell combat, five playable heroes, randomized dungeon runs, loot, character abilities, multi-phase bosses and a separate Boss Rush mode. The original Windows PC project is built with Godot and Rust. Native Linux x64 and macOS universal (Intel and Apple Silicon) binaries are available alongside the Windows installer. macOS has been statically verified but not run on a physical Mac. Download from [GitHub Releases](https://github.com/timurgorelkin5/Hollow-Vault/releases/tag/v0.12.25).
+
+Для дополнительной технической информации о портах см. [сборку Linux и macOS](docs/PORTS.md).
 
 ## Права и атрибуция
 

@@ -1,0 +1,38 @@
+extends "res://Hub05.gd"
+const Ult07=preload("res://Ultimate07.gd")
+func _init(host,painter,controls,background):
+	super(host,painter,controls,background)
+
+func _draw_card(id:int):
+	var profile=profiles[id]
+	Theme101.shade(game,.53)
+	_panel(Rect2(78,17,484,326),Color("#12232d"))
+	Theme101.rule(game,Vector2(90,22),Vector2(550,22),Backdrop.ACCENTS[id])
+	_txt(game.NAMES[id]+"  /  "+game.ROLES[id],96,40,18,INK,446)
+	_txt("ХАРАКТЕРИСТИКИ  •  НАЧАЛЬНОЕ СНАРЯЖЕНИЕ",96,55,9,FAINT,445)
+	_panel(Rect2(92,64,143,123),Color("#1b303a"))
+	game.draw_set_transform(Vector2(162,113),0,Vector2(1.55,1.55))
+	if id==0 and game.fx!=null:game.fx.draw_hub_hero(Vector2.ZERO,id,game.t,false,1.0)
+	else:art.hero(Vector2.ZERO,id,game.t,false,1.0,true)
+	game.draw_set_transform(Vector2.ZERO)
+	_txt("Здоровье: %.0f"%profile["hp"],101,138,10,INK,128)
+	_txt("Броня: %.0f  •  Энергия: %.0f"%[profile["armor"],profile["energy"]],101,152,9,JADE,127)
+	_txt("Скорость: %d ед./с"%profile["speed"],101,166,9,FAINT,128)
+	_txt("Рывок: %.2f с"%profile["dash_cd"],101,179,9,FAINT,128)
+	_weapon_card(profile["primary"],profile["weapon0"],Rect2(242,64,306,59),"ОСНОВНОЕ")
+	_weapon_card(profile["secondary"],profile["weapon1"],Rect2(242,128,306,59),"ЗАПАСНОЕ")
+	_panel(Rect2(92,192,456,43),Color("#203640"))
+	_txt("НАВЫК   /   "+game.SKILLS[id],104,205,11,GOLD,321)
+	_txt("%.1f с"%profile["skill_cd"],502,205,10,JADE,55,true)
+	_txt(SKILL_TEXT[id][0],104,218,9,INK,433)
+	_txt(SKILL_TEXT[id][1],104,230,9,FAINT,433)
+	var c:Color=Ult07.COLORS[id]
+	_panel(Rect2(92,240,456,45),Color("#2a2a3d"))
+	game.draw_rect(Rect2(92,240,2,45),c)
+	_txt("УЛЬТА   /   "+Ult07.NAMES[id],104,253,11,c,306)
+	_txt("100%% · %.2f с"%Ult07.DURATIONS[id],497,253,9,c,86,true)
+	_txt(Ult07.TEXT[id][0],104,266,9,INK,433)
+	_txt(Ult07.TEXT[id][1],104,279,9,FAINT,433)
+	_button(Rect2(162,290,152,29),"Выбрать ["+input.hint("confirm")+"]",card_selection==0)
+	_button(Rect2(326,290,152,29),"Назад ["+input.hint("back")+"]",card_selection==1)
+	_txt(input.hint("ultimate")+" — ульта  •  Заряд от урона и побед над врагами",320,336,9,FAINT,445,true)
